@@ -1,5 +1,7 @@
 extends SceneTree
 
+const ChampionData = preload("res://scripts/champion_data.gd")
+
 var passed: int = 0
 var failed: int = 0
 
@@ -9,6 +11,9 @@ func _initialize() -> void:
 		"test_autoloads",
 		"test_input_actions",
 		"test_main_scene_instantiates",
+		"test_six_champions_and_abilities",
+		"test_ability_casting_mana_and_cooldowns",
+		"test_champion_select_scene_instantiates",
 	]:
 		if call(t) != true:
 			failed += 1
@@ -43,5 +48,48 @@ func test_main_scene_instantiates() -> bool:
 	var inst := packed.instantiate()
 	root.add_child(inst)
 	assert_true(inst != null, "main.tscn instantiates")
+	inst.queue_free()
+	return true
+
+func test_six_champions_and_abilities() -> bool:
+	var expected: Array[String] = ["vanguard", "arcanist", "ranger", "shadow", "titan", "frost"]
+	assert_true(ChampionData.CHAMPION_IDS.size() == 6, "Exactly 6 champions defined")
+	for cid: String in expected:
+		var champ: Dictionary = ChampionData.get_champion(cid)
+		assert_true(not champ.is_empty(), "Champion %s exists" % cid)
+		var abilities: Array = champ.get("abilities", []) as Array
+		assert_true(abilities.size() == 4, "Champion %s has 4 abilities" % cid)
+		for i: int in range(4):
+			var ab: Dictionary = abilities[i] as Dictionary
+			assert_true(String(ab.get("input_action", "")) == ChampionData.ABILITY_ACTIONS[i], "%s slot %d mapped to gamepad action" % [cid, i])
+	return true
+
+func test_ability_casting_mana_and_cooldowns() -> bool:
+	var state: Dictionary = ChampionData.create_runtime_state("arcanist")
+	var start_mana: int = int(state.get("mana", 0))
+	assert_true(ChampionData.can_cast(state, 0), "Arcanist slot 0 ready")
+
+	var res: Dictionary = ChampionData.cast_ability(state, 0)
+	assert_true(bool(res.get("ok", false)), "Arcanist slot 0 cast succeeds")
+	assert_true(int(state.get("mana", 0)) < start_mana, "Casting deducts mana")
+	assert_true(not ChampionData.can_cast(state, 0), "Slot 0 is on cooldown immediately after cast")
+
+	var blocked: Dictionary = ChampionData.cast_ability(state, 0)
+	assert_true(not bool(blocked.get("ok", false)) and String(blocked.get("reason", "")) == "on_cooldown", "Recast blocked by cooldown")
+
+	ChampionData.tick_cooldowns(state, 3.0)
+	assert_true(ChampionData.can_cast(state, 0), "Slot 0 ready again after 3.0s tick")
+
+	var shadow_state: Dictionary = ChampionData.create_runtime_state("shadow")
+	ChampionData.cast_ability(shadow_state, 1)
+	assert_true(bool(shadow_state.get("stealthed", false)), "Shadow Smoke Veil grants stealth")
+	return true
+
+func test_champion_select_scene_instantiates() -> bool:
+	var packed := load("res://scenes/champion_select.tscn") as PackedScene
+	assert_true(packed != null, "champion_select.tscn loads")
+	var inst: Control = packed.instantiate() as Control
+	root.add_child(inst)
+	assert_true(inst != null and not (inst.get("runtime_state") as Dictionary).is_empty(), "ChampionSelect instantiates with runtime_state")
 	inst.queue_free()
 	return true

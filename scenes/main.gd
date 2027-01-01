@@ -45,3 +45,8 @@ func _on_start_pressed() -> void:
 	GameState.start_new_run()
 	AudioManager.play_confirm()
 	_status_label.text = "Run active | Seed: %d | Score: %d" % [GameState.run_seed, GameState.score]
+	var champ_scene := load("res://scenes/champion_select.tscn") as PackedScene
+	if champ_scene != null and get_node_or_null("ChampionSelect") == null:
+		var cs := champ_scene.instantiate()
+		cs.name = "ChampionSelect"
+		add_child(cs)
