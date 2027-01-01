@@ -50,3 +50,8 @@ func _on_start_pressed() -> void:
 		var arena := arena_scene.instantiate()
 		arena.name = "ArenaMap"
 		add_child(arena)
+	var champ_scene := load("res://scenes/champion_select.tscn") as PackedScene
+	if champ_scene != null and get_node_or_null("ChampionSelect") == null:
+		var cs := champ_scene.instantiate()
+		cs.name = "ChampionSelect"
+		add_child(cs)
