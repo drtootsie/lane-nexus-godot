@@ -45,3 +45,8 @@ func _on_start_pressed() -> void:
 	GameState.start_new_run()
 	AudioManager.play_confirm()
 	_status_label.text = "Run active | Seed: %d | Score: %d" % [GameState.run_seed, GameState.score]
+	var shop_scene := load("res://scenes/shop_overlay.tscn") as PackedScene
+	if shop_scene != null and get_node_or_null("ShopOverlay") == null:
+		var shop := shop_scene.instantiate()
+		shop.name = "ShopOverlay"
+		add_child(shop)

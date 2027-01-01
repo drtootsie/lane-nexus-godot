@@ -9,4 +9,4 @@ Inspired by *League of Legends x Dota 2*.
 ## 2. Core Gameplay & Polish Bolts
 - [ ] **3-Lane Map & Towers:** Top/Mid/Bot lanes, river, stealth brushes, outer/inner towers, inhibitors, and Nexus.
 - [ ] **6 Champions & Abilities:** Vanguard, Arcanist, Ranger, Shadow, Titan, and Frost with 4 abilities each.
-- [ ] **Jungle, Runes & Shop:** Buff camps, river runes, gold economy, and controller-first item shop.
+- [x] **Jungle, Runes & Shop:** Buff camps, river runes, gold economy, and controller-first item shop.
