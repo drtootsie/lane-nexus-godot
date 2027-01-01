@@ -55,3 +55,8 @@ func _on_start_pressed() -> void:
 		var cs := champ_scene.instantiate()
 		cs.name = "ChampionSelect"
 		add_child(cs)
+	var shop_scene := load("res://scenes/shop_overlay.tscn") as PackedScene
+	if shop_scene != null and get_node_or_null("ShopOverlay") == null:
+		var shop := shop_scene.instantiate()
+		shop.name = "ShopOverlay"
+		add_child(shop)
