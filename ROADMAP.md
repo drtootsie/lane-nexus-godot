@@ -7,6 +7,6 @@ Inspired by *League of Legends x Dota 2*.
 - [x] **Gamepad-First InputMap & Autoloads:** Controller + keyboard actions (`move_*`, `action_*`, `pause`), `GameState`, `AudioManager`, and headless `test_runner.gd`.
 
 ## 2. Core Gameplay & Polish Bolts
-- [ ] **3-Lane Map & Towers:** Top/Mid/Bot lanes, river, stealth brushes, outer/inner towers, inhibitors, and Nexus.
+- [x] **3-Lane Map & Towers:** Top/Mid/Bot lanes, river, stealth brushes, outer/inner towers, inhibitors, and Nexus.
 - [x] **6 Champions & Abilities:** Vanguard, Arcanist, Ranger, Shadow, Titan, and Frost with 4 abilities each.
 - [ ] **Jungle, Runes & Shop:** Buff camps, river runes, gold economy, and controller-first item shop.
