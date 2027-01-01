@@ -45,3 +45,8 @@ func _on_start_pressed() -> void:
 	GameState.start_new_run()
 	AudioManager.play_confirm()
 	_status_label.text = "Run active | Seed: %d | Score: %d" % [GameState.run_seed, GameState.score]
+	var arena_scene := load("res://scenes/arena_map.tscn") as PackedScene
+	if arena_scene != null and get_node_or_null("ArenaMap") == null:
+		var arena := arena_scene.instantiate()
+		arena.name = "ArenaMap"
+		add_child(arena)
